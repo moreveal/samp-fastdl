@@ -1,0 +1,42 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  win32:
+    name: Windows x86
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the ASI
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC x86 tools not found' }
+          & "$vs\MSBuild\Current\Bin\MSBuild.exe" FastDL.sln /m /p:Configuration=Release /p:Platform=x86 /v:minimal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path 'Output\Release\FastDL.asi')) { throw 'Missing ASI output' }
+          if ((Get-FileHash 'config\FastDL.ini').Hash -ne (Get-FileHash 'Output\Release\FastDL.ini').Hash) {
+            throw 'The packaged INI differs from config/FastDL.ini'
+          }
+
+      - name: Exercise the download queue on localhost
+        shell: cmd
+        run: tests\run.cmd
+
+      - name: Check HTTP 429 recovery with the game in focus
+        env:
+          FASTDL_TEST_GAME: 1
+          FASTDL_TEST_RATE: 1
+        run: python tests/server.py Output/Tests/Downloads.exe

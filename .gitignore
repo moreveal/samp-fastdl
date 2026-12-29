@@ -1,0 +1,13 @@
+.vs/
+.vscode/
+Output/
+Release/
+Debug/
+*.user
+*.log
+*.pdb
+*.obj
+*.ilk
+*.asi
+*.zip
+__pycache__/

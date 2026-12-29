@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="264" viewBox="0 0 1280 264" role="img" aria-labelledby="name">
+  <title id="name">FastDL for SA-MP 0.3.DL-R1 — parallel model and texture downloads</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0">
+      <stop stop-color="#101315"/><stop offset="1" stop-color="#171e1d"/>
+    </linearGradient>
+    <linearGradient id="lines">
+      <stop stop-color="#baff48" stop-opacity="0"/><stop offset=".65" stop-color="#baff48" stop-opacity=".42"/><stop offset="1" stop-color="#baff48"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#94d638"/><stop offset="1" stop-color="#5a9326"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.1" fill="#769686" opacity=".27"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="264" rx="16" fill="url(#bg)"/>
+  <path d="M715 0h565v264H565z" fill="url(#grid)"/>
+  <g fill="#b9ff45" opacity=".026">
+    <path d="M921 0h93L860 264h-93zM1040 0h188l-154 264H886z"/>
+  </g>
+  <path d="M62 47h32" stroke="#baff48" stroke-width="5"/>
+  <text x="109" y="54" font-family="Consolas,monospace" font-size="21" font-weight="bold" letter-spacing="2.6" fill="#dbe1de">SA-MP <tspan fill="#7b8886">/</tspan> 0.3.DL-R1</text>
+
+  <!-- Lettering is drawn as paths so it renders consistently on GitHub. -->
+  <g transform="translate(78 82) scale(1.1 1) skewX(-11)" fill="#f3f5f2" fill-rule="evenodd">
+    <path d="M0 0H76V20H25V37H66V57H25V94H0Z"/>
+    <path d="M55 94L91 0H126L146 94H119L116 76H88L82 94ZM95 56H113L108 24Z"/>
+    <path d="M155 0H233V20H177V36H220L232 48V80L218 94H148V74H206V57H165L152 44V13L165 0Z"/>
+    <path d="M239 0H322V21H294V94H267V21H239Z"/>
+    <g fill="#baff48">
+      <path d="M332 0H394L414 19V74L394 94H332ZM358 21V73H382L388 67V27L382 21Z"/>
+      <path d="M426 0H452V72H505V94H426Z"/>
+    </g>
+  </g>
+  <text x="61" y="222" font-family="Arial,Helvetica,sans-serif" font-size="26" fill="#c6cecb">Parallel model and texture downloads</text>
+
+  <!-- Parallel transfers resolve into a single model. -->
+  <g fill="none" stroke="#baff48" stroke-width="1.6" stroke-linejoin="round">
+    <path opacity=".13" d="M751 78l94-53 94 53v108l-94 53-94-53zM751 78l94 53 94-53M845 131v108"/>
+    <path opacity=".31" d="M864 78l94-53 94 53v108l-94 53-94-53zM864 78l94 53 94-53M958 131v108"/>
+  </g>
+  <path d="M632 78h345M717 186h260M816 25h255M809 239h262M673 132h365" fill="none" stroke="url(#lines)" stroke-width="2"/>
+  <g fill="#baff48">
+    <path d="M784 74h56l-4 8h-56zM910 74h38l-4 8h-38zM697 128h118l-4 8H693zM862 128h87l-4 8h-87zM798 182h46l-4 8h-46zM932 182h48l-4 8h-48z"/>
+    <path opacity=".55" d="M737 74h28l-4 8h-28zM661 128h20l-4 8h-20zM747 182h32l-4 8h-32z"/>
+  </g>
+  <g stroke="#121a16" stroke-width="4" stroke-linejoin="round">
+    <path fill="#d8ff93" d="M977 78l94-53 94 53-94 53z"/>
+    <path fill="#baff48" d="M977 78l94 53v108l-94-53z"/>
+    <path fill="url(#side)" d="M1165 78l-94 53v108l94-53z"/>
+  </g>
+  <g fill="none" stroke="#152311" stroke-width="2" opacity=".44">
+    <path d="M1008 60l94 53M1040 42l94 53M1008 96l94-53M1040 114l94-53"/>
+    <path d="M1102 114v107M1134 96v107M1071 167l94-53M1071 203l94-53"/>
+  </g>
+  <path fill="#121a16" transform="translate(977 78) skewY(29.42)" d="M38 20h18v30h18L47 77 20 50h18zM20 82h54v8H20z"/>
+  <path d="M1191 57h22m-11-11v22m-11 138h22m-11-11v22" stroke="#86958b" stroke-width="2"/>
+</svg>
